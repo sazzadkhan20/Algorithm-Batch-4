@@ -1,0 +1,61 @@
+#include <bits/stdc++.h>
+
+using namespace std;
+const int N = 100;
+
+void merge(int arr[], int l, int m, int r)
+{
+    int leftSize = m - l + 1;
+    int rightSize = r - m;
+    int L[N], R[N];
+    int k = 0;
+    for (int i = l; i <= m; i++)
+    {
+        L[k] = arr[i];
+        k++;
+    }
+    k = 0;
+    for (int i = m + 1; i <= r; i++)
+    {
+        R[k] = arr[i];
+        k++;
+    }
+    int i = 0, j = 0;
+    k = l;
+    while (i < leftSize && j < rightSize)
+    {
+        if (L[i] <= R[j])
+        {
+            arr[k] = L[i];
+            i++;
+        }
+        else
+        {
+            arr[k] = R[j];
+            j++;
+        }
+        k++;
+    }
+    while (i < leftSize)
+    {
+        arr[k] = L[i];
+        i++;
+        k++;
+    }
+}
+
+int main()
+{
+    int n;
+    cin >> n;
+    int arr[N];
+    for (int i = 0; i < n; i++)
+    {
+        cin >> arr[i];
+    }
+    merge(arr, 0, 3, n - 1);
+    for (int i = 0; i < n; i++)
+    {
+        cout << arr[i] << " ";
+    }
+}
